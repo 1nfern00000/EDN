@@ -1,0 +1,308 @@
+/* --- Global Styles & New Light Theme --- */
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=VT323&display=swap');
+
+:root {
+    --page-bg: #F4F7F6;
+    --text-dark: #2c3e50;
+    --text-light: #FFFFFF;
+    --edn-blue: #2A3D8F;
+    --edn-grey: #808285;
+    --edn-blue-light: #5C6BAE;
+    --edn-grey-light: #A6A8AB;
+    --cli-green: #33FF33;
+    --font-main: 'Ubuntu', sans-serif;
+    --font-cli: 'VT323', monospace;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--page-bg);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0.75rem;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+/* --- Animated Background --- */
+@keyframes move-bg {
+    0% { background-position: 0 0; }
+    100% { background-position: 100px 100px; }
+}
+
+#vanta-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(44, 62, 80, 0.03) 0, rgba(44, 62, 80, 0.03) 1px, transparent 1px, transparent 50px),
+        repeating-linear-gradient(-45deg, rgba(44, 62, 80, 0.03) 0, rgba(44, 62, 80, 0.03) 1px, transparent 1px, transparent 50px);
+    animation: move-bg 10s linear infinite;
+}
+
+/* --- Preloader --- */
+.preloader {
+    background-color: #000;
+    color: var(--cli-green);
+    font-family: var(--font-cli);
+    font-size: 1.2em;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    white-space: pre-wrap;
+    overflow: hidden;
+}
+.preloader-output { margin: 0; }
+.cursor { background-color: var(--cli-green); animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --- Main App Container --- */
+.app-container {
+    display: none;
+    flex-direction: column;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.logo { height: 45px; width: auto; }
+
+.language-selector button {
+    background: none;
+    border: none;
+    color: var(--edn-grey);
+    font-family: var(--font-main);
+    font-size: 1em;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+.language-selector button:hover { color: var(--text-dark); }
+.language-selector button.active {
+    color: var(--edn-blue);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.intro-text {
+    text-align: center;
+    font-size: 1.1em;
+    max-width: 800px;
+    margin: 0 auto 2.5rem auto;
+    color: var(--edn-grey);
+}
+
+/* --- New Tile Grid Layout --- */
+.tile-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(160px, auto);
+    grid-template-areas:
+        "who-we-are who-we-are"
+        "what-we-do insurance"
+        "buy sell"
+        "faq contact";
+}
+
+@media (min-width: 768px) {
+    body { padding: 1.5rem; }
+    .tile-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+            "who-we-are who-we-are what-we-do insurance"
+            "buy sell faq contact";
+    }
+}
+
+.tile {
+    padding: 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.2s ease-out;
+    /* 3D Button Effect */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tile:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.tile h2 {
+    margin: 0;
+    font-size: 1.4em;
+    line-height: 1.3;
+}
+
+/* Assigning tiles to grid areas and colors */
+.tile.who-we-are { grid-area: who-we-are; background-color: var(--edn-blue); color: var(--text-light); }
+.tile.what-we-do { grid-area: what-we-do; background-color: var(--edn-grey-light); color: var(--text-dark); }
+.tile.insurance { grid-area: insurance; background-color: var(--edn-blue-light); color: var(--text-light); }
+.tile.buy { grid-area: buy; background-color: var(--edn-blue-light); color: var(--text-light); }
+.tile.sell { grid-area: sell; background-color: var(--edn-grey-light); color: var(--text-dark); }
+.tile.faq { grid-area: faq; background-color: var(--edn-grey); color: var(--text-light); }
+.tile.contact { grid-area: contact; background-color: var(--edn-blue); color: var(--text-light); }
+
+
+/* --- Modal Overlay --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);
+    z-index: 1000; display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal-content-wrapper {
+    background: #ffffff; border-radius: 16px;
+    width: 90%; max-width: 900px; height: 85vh;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    transform: scale(0.95); transition: transform 0.3s ease;
+}
+.modal-overlay.active .modal-content-wrapper { transform: scale(1); }
+
+/* Custom Modal Header (ChromeOS style) */
+.modal-header {
+    padding: 10px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.modal-close-btn {
+    width: 20px; height: 20px;
+    background-color: #ff5f56; border: 1px solid #e0443e;
+    border-radius: 50%; cursor: pointer;
+    margin-right: 8px; position: relative;
+    /* Increase clickable area */
+    padding: 8px; box-sizing: content-box; left: -8px;
+}
+.modal-close-btn::after {
+    content: '';
+    display: block;
+    width: 20px; height: 20px;
+    background-color: #fdbc2e; border: 1px solid #dea123;
+    border-radius: 50%; margin-left: 28px;
+}
+.modal-home-btn {
+    background: #e8eaed; color: var(--text-dark);
+    border: none; border-radius: 20px; padding: 8px 16px;
+    font-family: var(--font-main); font-size: 0.9em; font-weight: bold;
+    cursor: pointer; transition: background-color 0.2s;
+    position: absolute; right: 20px;
+}
+.modal-home-btn:hover { background-color: #d2d5d9; }
+
+#modal-body {
+    padding: 1.5rem 2rem;
+    overflow-y: auto;
+    flex-grow: 1;
+    font-size: 1.1em; /* Increased font size */
+}
+
+#modal-body h2 { color: var(--edn-blue); margin-top: 0; }
+#modal-body ul { list-style: none; padding-left: 0; }
+#modal-body li { margin-bottom: 1rem; padding-left: 1.5rem; position: relative; }
+#modal-body li::before { content: '✓'; color: var(--edn-blue); position: absolute; left: 0; font-weight: bold; }
+#modal-body strong { color: var(--text-dark); }
+.cta-button {
+    display: inline-block; background-color: var(--edn-blue); color: var(--text-light);
+    padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold;
+    margin-top: 1.5rem; transition: all 0.2s;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.cta-button:hover { transform: translateY(-3px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 6px 10px rgba(0, 0, 0, 0.15); }
+
+/* --- Mobile Floating Action Bar (FAB) --- */
+.floating-bar { display: none; }
+@media (max-width: 768px) {
+    body { padding-bottom: 80px; } /* Prevent content from hiding behind FAB */
+    .floating-bar {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffffff;
+        border-radius: 30px;
+        padding: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        z-index: 500;
+    }
+    .fab-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        margin: 0 5px;
+    }
+    .fab-button svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--edn-blue);
+    }
+}
+
+
+/* --- EDNese CLI Mode --- */
+#ednese-interface {
+    display: none; font-family: var(--font-cli);
+    background-color: #000; color: var(--cli-green);
+    height: 100vh; padding: 1rem; box-sizing: border-box;
+    overflow: hidden; /* Prevent body scroll */
+    position: fixed; top: 0; left: 0; width: 100%;
+    z-index: 2000;
+    display: flex; flex-direction: column;
+}
+body.ednese-mode .app-container, body.ednese-mode #vanta-bg, body.ednese-mode .floating-bar { display: none; }
+body.ednese-mode #ednese-interface { display: flex; }
+
+#terminal-output { flex-grow: 1; overflow-y: auto; white-space: pre-wrap; font-size: 1.2rem; line-height: 1.5; }
+#prompt-line { display: flex; flex-shrink: 0; }
+#prompt { font-size: 1.2rem; }
+#terminal-input {
+    background: transparent; border: none; color: #fff;
+    font-family: inherit; font-size: inherit;
+    flex-grow: 1; outline: none;
+}
+#terminal-output .cli-content { color: var(--cli-green); }
+#terminal-output .cli-content h2 { text-decoration: underline; }
+
+/* --- Star Wars Crawl --- */
+#star-wars-crawl { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #000; z-index: 3000; overflow: hidden; }
+.fade { position: relative; width: 100%; min-height: 60vh; top: -25px; background-image: linear-gradient(0deg, transparent, black 75%); z-index: 1; }
+.star-wars { display: flex; justify-content: center; position: relative; height: 800px; color: #feda4a; font-family: 'Pathway Gothic One', sans-serif; font-size: 500%; font-weight: 600; letter-spacing: 6px; line-height: 150%; perspective: 400px; text-align: justify; }
+.crawl { position: relative; top: 9999px; transform-origin: 50% 100%; animation: crawl 60s linear; }
+.crawl > .title { font-size: 90%; text-align: center; }
+.crawl > .title > p { margin: 0 0 100px; text-transform: uppercase; }
+.crawl > .title > h1 { margin: 0 0 100px; text-transform: uppercase; }
+@keyframes crawl { 0% { top: 0; transform: rotateX(20deg) translateZ(0); } 100% { top: -6000px; transform: rotateX(25deg) translateZ(-2500px); } }

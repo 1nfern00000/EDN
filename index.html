@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDN Tech - CTRL ALT ELITE</title>
+    <link rel="icon" type="image/png" href="Pics/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="vanta-bg"></div>
+
+    <div id="preloader" class="preloader">
+        <p class="preloader-output"></p>
+        <span class="cursor">&nbsp;</span>
+    </div>
+
+    <div id="app-container" class="app-container">
+        <header class="main-header">
+            <img src="Pics/logo.png" alt="EDN Tech Logo" class="logo">
+            <div class="language-selector">
+                <button class="lang-option active" data-lang="en">English</button>
+                <button class="lang-option" data-lang="af">Afrikaans</button>
+                <button class="lang-option" data-lang="edn">EDNese</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div class="intro-text">
+                <p data-lang-en="EDN Tech is your go‑to for insurance‑approved mobile, tablet, computer, and smart device repairs — backed by a 3‑year workmanship guarantee that says, “We mean business.” Whether it’s a cracked phone screen, a coffee‑drowned laptop, a stubborn smartwatch, or a tablet that’s decided to retire early, we’ll get it back in action. And if you’re a pensioner, teacher, or charity? Labour’s on us. Always." data-lang-af="EDN Tech is jou eerste keuse vir versekering‑goedgekeurde herstelwerk aan selfone, tablette, rekenaars en slimtoestelle — met ’n 3‑jaar waarborg op vakmanskap wat sê: “Ons bedoel besigheid.” Of dit nou ’n gekraakte foon­skerm is, ’n skootrekenaar wat koffie geproe het, ’n slimhorlosie wat weier om te werk, of ’n tablet wat vroeër aftree — ons kry dit weer aan die gang. En as jy ’n pensioentrekker, onderwyser of liefdadigheidsorganisasie is? Arbeid is op ons. Altyd."></p>
+            </div>
+            <div class="tile-grid">
+                </div>
+        </main>
+    </div>
+
+    <div class="floating-bar">
+        <a href="tel:0834229566" class="fab-button" aria-label="Call Us">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.02l-2.2 2.2z"/></svg>
+        </a>
+        <a href="https://wa.me/27834229566" class="fab-button" aria-label="WhatsApp Us" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.52 2 2.04 6.48 2.04 12s4.48 10 10 10c5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm2.48-5.35c-.28-.14-1.64-.81-1.9-1.01-.25-.2-.43-.36-.61.12-.18.48-.72 1.01-.88 1.21-.16.2-.32.22-.59.08-.28-.14-1.17-.43-2.23-1.37-.83-.73-1.38-1.63-1.54-1.91-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.18-.28.28-.48.09-.19.04-.36-.02-.5-0.07-.14-.61-1.46-.84-2.01-.22-.54-.45-.47-.61-.47-.16 0-.34-.02-.52-.02s-.46.07-.7.36c-.24.28-.92 1.01-.92 2.46s.94 2.85 1.06 3.05c.12.2 1.85 2.92 4.49 4.14 2.64 1.21 2.64.81 3.12.76.48-.05 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.2-.52-.34z"/></svg>
+        </a>
+        <a href="mailto:edn@tech-center.com" class="fab-button" aria-label="Email Us">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content-wrapper">
+            <header class="modal-header">
+                <button class="modal-close-btn" aria-label="Close"></button>
+                <button class="modal-home-btn" data-lang-en="Home" data-lang-af="Tuisblad"></button>
+            </header>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <div id="ednese-interface" style="display: none;">
+        <div id="terminal-output"></div>
+        <div id="prompt-line">
+            <span id="prompt">C:\EDN\></span>
+            <input type="text" id="terminal-input" autofocus autocomplete="off">
+            <span class="cursor">&nbsp;</span>
+        </div>
+    </div>
+
+    <div id="star-wars-crawl">
+        </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
